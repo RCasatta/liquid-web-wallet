@@ -3612,7 +3612,9 @@ function keyoriginXpubUnified(bip) {
 
 async function amp2Client(): Promise<lwk.Amp2> {
     if (!network.isRegtest()) {
-        return lwk.Amp2.newTestnet()
+        const serverKey = "[3d970d04/87h/1h/0h]tpubDC347GyKEGtyd4swZDaEmBTcNuqseyX7E3Yw58FoeV1njuBcUmBMr5vBeBh6eRsxKYHeCAEkKj8J2p2dBQQJwB8n33uyAPrdgwFxLFTCXRd";
+        const amp2Url = "https://amp2.testnet.blockstream.com/";
+        return lwk.Amp2.new(network, serverKey, amp2Url);
     }
 
     const response = await fetch(`${AMP2_REGTEST_URL}/info/xpub`)
@@ -3621,7 +3623,7 @@ async function amp2Client(): Promise<lwk.Amp2> {
     }
 
     const info = await response.json()
-    return lwk.Amp2.new(info.keyorigin_xpub, AMP2_REGTEST_URL)
+    return lwk.Amp2.new(network, info.keyorigin_xpub, AMP2_REGTEST_URL)
 }
 
 async function fullScanAndApply(wolletLocal: lwk.Wollet, scanState: { running: boolean }, notifyWalletStateChanged = false) {
